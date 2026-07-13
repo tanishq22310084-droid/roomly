@@ -1,0 +1,16 @@
+{
+  "name": "roomly",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix web && npm install --prefix ws-server",
+    "dev": "concurrently -n web,ws -c cyan,magenta \"npm run dev --prefix web\" \"npm run dev --prefix ws-server\"",
+    "dev:web": "npm run dev --prefix web",
+    "dev:ws": "npm run dev --prefix ws-server",
+    "build": "npm run build --prefix web",
+    "start": "concurrently -n web,ws -c cyan,magenta \"npm run start --prefix web\" \"npm run start --prefix ws-server\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
